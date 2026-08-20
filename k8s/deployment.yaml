@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grid-ops-agent
+  labels:
+    app: grid-ops-agent
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: grid-ops-agent
+  template:
+    metadata:
+      labels:
+        app: grid-ops-agent
+    spec:
+      containers:
+        - name: api
+          image: grid-ops-agent:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: grid-ops-config
+            - secretRef:
+                name: grid-ops-secrets
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20

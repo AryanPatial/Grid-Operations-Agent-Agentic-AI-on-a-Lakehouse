@@ -1,0 +1,16 @@
+# --- Data / lakehouse (Databricks-equivalent core) ---
+pyspark>=3.5
+delta-spark>=3.2          # used when GRIDOPS_STORAGE_FORMAT=delta
+pandas>=2.0
+pyarrow>=14.0
+numpy>=1.26
+
+# --- Agentic AI ---
+crewai>=0.70              # multi-agent orchestration
+# semantic-kernel>=1.0    # optional: for the Semantic Kernel variant
+
+# --- Service ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grid-ops-config
+data:
+  GRIDOPS_LLM_PROVIDER: "openai"
+  GRIDOPS_STORAGE_FORMAT: "parquet"
+  GRIDOPS_LAKE_ROOT: "/data/lake"
